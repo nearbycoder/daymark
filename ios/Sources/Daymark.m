@@ -132,7 +132,8 @@ static UILabel *label(UIView *parent, NSString *text, CGFloat size, UIColor *col
 // Compute calendar days rather than subtracting 24 hours across a DST change.
 - (BOOL)refreshDate {
     NSDate *now = [NSDate date];
-    NSCalendar *calendar = [NSCalendar currentCalendar];
+    // Use the same calendar for the month labels and saved dates, in local time.
+    NSCalendar *calendar = [NSCalendar calendarWithIdentifier:@"gregorian"];
     NSInteger today = [calendar component:NSCalendarUnitDay fromDate:now];
     NSInteger month = [calendar component:NSCalendarUnitMonth fromDate:now];
     NSInteger year = [calendar component:NSCalendarUnitYear fromDate:now];
@@ -159,7 +160,14 @@ static UILabel *label(UIView *parent, NSString *text, CGFloat size, UIColor *col
 }
 
 - (void)tapped:(UIButton *)sender {
-    if ([self refreshDate]) return;
+    NSInteger habit = -1;
+    for (int i = 0; i < 4; i++) {
+        if (sender == rows[i]) habit = i;
+    }
+    // A tap may beat the midnight notification. Only a habit on Today
+    // should carry over, never a stale reset, date tile or historical edit.
+    BOOL markingToday = selected == 6 && habit >= 0;
+    if ([self refreshDate] && !markingToday) return;
     for (int i = 0; i < 7; i++) {
         if (sender == tiles[i]) {
             if (selected != i) undo = 0;
@@ -173,10 +181,8 @@ static UILabel *label(UIView *parent, NSString *text, CGFloat size, UIColor *col
         NSInteger mask = marks[selected];
         marks[selected] = undo;
         undo = mask;
-    } else {
-        for (int i = 0; i < 4; i++) {
-            if (sender == rows[i]) marks[selected] ^= 1 << i;
-        }
+    } else if (habit >= 0) {
+        marks[selected] ^= 1 << habit;
         undo = 0;
     }
     [[NSUserDefaults standardUserDefaults] setInteger:marks[selected] forKey:keys[selected]];
@@ -269,6 +275,9 @@ static UILabel *label(UIView *parent, NSString *text, CGFloat size, UIColor *col
     return YES;
 }
 - (void)applicationDidBecomeActive:(UIApplication *)application {
+    [self.controller refreshDate];
+}
+- (void)applicationSignificantTimeChange:(UIApplication *)application {
     [self.controller refreshDate];
 }
 @end

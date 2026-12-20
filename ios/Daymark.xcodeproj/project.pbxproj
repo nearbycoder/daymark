@@ -29,6 +29,12 @@
 			path = Assets.xcassets;
 			sourceTree = "<group>";
 		};
+		7E0130C176CCAD81A7519C7B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
 		BBD2F91A7701B27C1B1B9690 = {
 			isa = PBXFileReference;
 			lastKnownFileType = wrapper.framework;
@@ -63,7 +69,7 @@
 		733B1EDD9DD8560C1E99092F = {
 			isa = PBXGroup;
 			sourceTree = "<group>";
-			children = (2038AF481E255200EFF756E8, B0CAE9DBF08723A33CE40815, 4BD4FBD0FA9B46F89162A08A, 09C58B7302EDA1DA079F4969);
+			children = (2038AF481E255200EFF756E8, B0CAE9DBF08723A33CE40815, 7E0130C176CCAD81A7519C7B, 4BD4FBD0FA9B46F89162A08A, 09C58B7302EDA1DA079F4969);
 		};
 		C27966B0763DAEA12286410A = {
 			isa = XCBuildConfiguration;
@@ -143,10 +149,14 @@
 			isa = PBXBuildFile;
 			fileRef = B0CAE9DBF08723A33CE40815;
 		};
+		14E22E35C6A7DD13150E1C62 = {
+			isa = PBXBuildFile;
+			fileRef = 7E0130C176CCAD81A7519C7B;
+		};
 		B35D228BD05822A108A199BD = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (C61BAA0FF01D0FE29EA0013C);
+			files = (C61BAA0FF01D0FE29EA0013C, 14E22E35C6A7DD13150E1C62);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8C10EB5E357EBD6BEF3FBEC2 = {
