@@ -3,11 +3,15 @@ package dev.websim.daymark;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowMetrics;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.time.LocalDate;
@@ -182,14 +186,30 @@ public final class MainActivity extends Activity implements View.OnClickListener
     private void buildScreen() {
         Configuration config = getResources().getConfiguration();
         int width = config.screenWidthDp, height = config.screenHeightDp;
+        int side = 0, top = 0, bottom = 0;
+        // Edge-to-edge windows include the bars and camera cutout in their size.
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowMetrics window = getWindowManager().getCurrentWindowMetrics();
+            Insets bars = window.getWindowInsets().getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            // Balance both margins when a camera cutout sits on just one side.
+            side = Math.max(bars.left, bars.right);
+            top = bars.top;
+            bottom = bars.bottom;
+            float density = getResources().getDisplayMetrics().density;
+            width = Math.round((window.getBounds().width() - 2 * side) / density);
+            height = Math.round((window.getBounds().height() - top - bottom) / density);
+        }
         boolean split = width >= 560 && (height < 540 || width >= 800 && width > height);
         boolean small = !split && height < 675;
         boolean tiny = split ? height < 355 : height < 570;
 
         LinearLayout root = stack(split ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         root.setBackgroundColor(PAPER);
-        int inset = dp(Math.max(split ? 16 : 20, (width - (split ? 884 : 444)) / 2));
-        root.setPadding(inset, 0, inset, 0);
+        int inset = side + dp(Math.max(20, (width - (split ? 884 : 444)) / 2));
+        if (split) inset = Math.max(inset, dp(44));
+        root.setPadding(inset, top, inset, bottom);
 
         LinearLayout overview = root, list = root;
         if (split) {
