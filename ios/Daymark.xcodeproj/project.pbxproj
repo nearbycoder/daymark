@@ -1,0 +1,218 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		6E19EFE5BFE718AB22E56EA9 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Daymark.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		09C58B7302EDA1DA079F4969 = {
+			isa = PBXGroup;
+			name = Products;
+			children = (6E19EFE5BFE718AB22E56EA9);
+			sourceTree = "<group>";
+		};
+		70F8256980523490925D4F90 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.objc;
+			path = Daymark.m;
+			sourceTree = "<group>";
+		};
+		B0CAE9DBF08723A33CE40815 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		BBD2F91A7701B27C1B1B9690 = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			path = "System/Library/Frameworks/Foundation.framework";
+			sourceTree = SDKROOT;
+		};
+		0C1E592279575CDE7A8494FB = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			path = "System/Library/Frameworks/UIKit.framework";
+			sourceTree = SDKROOT;
+		};
+		F44C025E7D292EC7094A77AB = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			path = "System/Library/Frameworks/QuartzCore.framework";
+			sourceTree = SDKROOT;
+		};
+		2038AF481E255200EFF756E8 = {
+			isa = PBXGroup;
+			name = Sources;
+			path = Sources;
+			children = (70F8256980523490925D4F90);
+			sourceTree = "<group>";
+		};
+		4BD4FBD0FA9B46F89162A08A = {
+			isa = PBXGroup;
+			name = Frameworks;
+			children = (BBD2F91A7701B27C1B1B9690, 0C1E592279575CDE7A8494FB, F44C025E7D292EC7094A77AB);
+			sourceTree = "<group>";
+		};
+		733B1EDD9DD8560C1E99092F = {
+			isa = PBXGroup;
+			sourceTree = "<group>";
+			children = (2038AF481E255200EFF756E8, B0CAE9DBF08723A33CE40815, 4BD4FBD0FA9B46F89162A08A, 09C58B7302EDA1DA079F4969);
+		};
+		C27966B0763DAEA12286410A = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Daymark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.websim.daymark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/Sources");
+			};
+		};
+		E8BC565551C48799F1C21649 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Daymark;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.websim.daymark;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+				HEADER_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/Sources");
+			};
+		};
+		FDE815274CC79B2D701DEAFC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C27966B0763DAEA12286410A, E8BC565551C48799F1C21649);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D749D632363193CDBDF3F0B8 = {
+			isa = PBXBuildFile;
+			fileRef = 70F8256980523490925D4F90;
+		};
+		A09CA9FD729836986C828A36 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D749D632363193CDBDF3F0B8);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		18F2B96E0681021B991355C7 = {
+			isa = PBXBuildFile;
+			fileRef = BBD2F91A7701B27C1B1B9690;
+		};
+		8454B6D6C0AAB1693FB5EE48 = {
+			isa = PBXBuildFile;
+			fileRef = 0C1E592279575CDE7A8494FB;
+		};
+		D67B72F9FD108619B0AAB7FC = {
+			isa = PBXBuildFile;
+			fileRef = F44C025E7D292EC7094A77AB;
+		};
+		F958988E615EF593BD8733B8 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (18F2B96E0681021B991355C7, 8454B6D6C0AAB1693FB5EE48, D67B72F9FD108619B0AAB7FC);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C61BAA0FF01D0FE29EA0013C = {
+			isa = PBXBuildFile;
+			fileRef = B0CAE9DBF08723A33CE40815;
+		};
+		B35D228BD05822A108A199BD = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (C61BAA0FF01D0FE29EA0013C);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C10EB5E357EBD6BEF3FBEC2 = {
+			isa = PBXNativeTarget;
+			name = Daymark;
+			productName = Daymark;
+			productReference = 6E19EFE5BFE718AB22E56EA9;
+			productType = "com.apple.product-type.application";
+			buildConfigurationList = FDE815274CC79B2D701DEAFC;
+			buildPhases = (A09CA9FD729836986C828A36, F958988E615EF593BD8733B8, B35D228BD05822A108A199BD);
+			buildRules = ();
+			dependencies = ();
+		};
+		C0F95CCB05366443C0090A54 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+		};
+		F8978560FD0601DE48A31B47 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+		};
+		C379475AD854BAD1A9820E4D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C0F95CCB05366443C0090A54, F8978560FD0601DE48A31B47);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		466280A2B9032DE734D6375E = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = C379475AD854BAD1A9820E4D;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 733B1EDD9DD8560C1E99092F;
+			productRefGroup = 09C58B7302EDA1DA079F4969;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (8C10EB5E357EBD6BEF3FBEC2);
+		};
+	};
+	rootObject = 466280A2B9032DE734D6375E;
+}
